@@ -1,5 +1,5 @@
 package techstore;
-public class Personne {
+public abstract class Personne {
     private String cin;
     private String nom;
     private String prenom;

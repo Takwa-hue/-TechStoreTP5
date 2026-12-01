@@ -56,4 +56,5 @@ public class Element {
     public String toString() {
         return "Element [article=" + article + ", quantite=" + quantite + "]";
     }
+
 }

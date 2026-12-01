@@ -1,14 +1,12 @@
 package techstore;
-
+import java.util.Collections;
+import java.util.Arrays;
 import java.util.ArrayList;
-
 public class Stock {
     private ArrayList<Element> articleList;
-
     public Stock() {
         articleList = new ArrayList<>();
     }
-
     public Stock(ArrayList<Element> articleList) {
         this.articleList = articleList;
     }
@@ -19,7 +17,6 @@ public class Stock {
             ajouterArticle(nom.get(i), prix.get(i), quantite.get(i));
         }
     }
-
     public ArrayList<Element> getArticleList() { return articleList; }
     public int getArticleNb() { return articleList.size(); }
     public void setArticleList(ArrayList<Element> articleList) { this.articleList = articleList; }
@@ -27,11 +24,9 @@ public class Stock {
     public void ajouterArticle(Article article, long quantite) {
         articleList.add(new Element(article, quantite));
     }
-
     public void ajouterArticle(String nom, double prix, long quantite) {
         ajouterArticle(new Article(nom, prix), quantite);
     }
-
     public Element trouverArticle(String reference) {
         for (Element e : articleList) {
             if (e.getArticle().getReference().equals(reference)) {
@@ -40,7 +35,6 @@ public class Stock {
         }
         return null;
     }
-
     public boolean modifierArticle(String reference, String nom, double prix, long quantite) {
         Element e = trouverArticle(reference);
         if (e == null) return false;
@@ -71,5 +65,28 @@ public class Stock {
             sb.append(e).append("\n");
         }
         return sb.toString();
+    }
+    public String toString(Element[] articleTable) {
+        String s = "";
+        for (int i = 0; i < articleTable.length; i++)
+            s += articleTable[i].toString() + "\n";
+        return s;
+    }
+
+    public Element[] filtrerPrix() {
+        Element[] t = new Element[getArticleNb()];
+        for (int i = 0; i < getArticleNb(); i++) t[i] = articleList.get(i);
+        Arrays.sort(t, new SortbyPrice());
+        return t;
+    }
+
+    public void afficherCroissant() {
+        System.out.println(toString(filtrerPrix()));
+    }
+
+    public void afficherDecroissant() {
+        Element[] t = filtrerPrix();
+        Arrays.sort(t, Collections.reverseOrder(new SortbyPrice()));
+        System.out.println(toString(t));
     }
 }
